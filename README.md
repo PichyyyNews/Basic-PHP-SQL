@@ -39,7 +39,8 @@ flowchart TD
 | ลำดับ | บทเรียน | คำอธิบายและเนื้อหาสำคัญ |
 | :---: | :--- | :--- |
 | 🗺️ | [**00. แผนผังหลักสูตร (Curriculum Roadmap)**](00_PHP_Curriculum_Roadmap.md) | แผนผังการเรียนรู้ ภาพรวมหลักสูตร และคำแนะนำสำหรับผู้สอน |
-| 📘 | [**01. พื้นฐานภาษา PHP ไวยากรณ์ และตัวแปร**](01_PHP_Basics_And_Fundamentals.md) | ไวยากรณ์ PHP, `echo` vs `print`, ชนิดข้อมูล, Type Casting, ค่าคงที่ `define()`, Superglobals เบื้องต้น, ฟังก์ชัน `isset`/`empty`/`var_dump`, ตัวดำเนินการคำนวณ (`+`, `-`, `*`, `/`, `%`, `**`), พร้อมเฉลยโจทย์คำนวณ |
+| 🛠️ | [**คู่มือการใช้งาน XAMPP & phpMyAdmin**](00_XAMPP_And_phpMyAdmin_Guide.md) | ขั้นตอนการกดปุ่ม Start Apache/MySQL, การใช้งาน htdocs, การสร้าง Database/Table, การรัน SQL ผ่านแท็บ SQL, และการ Import/Export ใน phpMyAdmin |
+| 📘 | [**01. พื้นฐานภาษา PHP ไวยากรณ์ และตัวแปร**](01_PHP_Basics_And_Fundamentals.md) | ขั้นตอนเปิด XAMPP รัน PHP บน htdocs, ไวยากรณ์ PHP, `echo` vs `print`, ชนิดข้อมูล, Type Casting, ค่าคงที่ `define()`, Superglobals เบื้องต้น, ฟังก์ชัน `isset`/`empty`/`var_dump`, ตัวดำเนินการคำนวณ (`+`, `-`, `*`, `/`, `%`, `**`), พร้อมเฉลยโจทย์คำนวณ |
 | 📘 | [**02. ตัวดำเนินการและการเปรียบเทียบ**](02_PHP_Operators_And_Expressions.md) | เปรียบเทียบ `==` vs `===`, `!=` vs `!==`, Spaceship Operator (`<=>`), ตรรกศาสตร์ `&&`, `\|\|`, `!`, Prefix vs Postfix (`++$a`, `$a++`), Ternary (`?:`), Null Coalescing (`??`), ลำดับความสำคัญของตัวดำเนินการ |
 | 📘 | [**03. โครงสร้างควบคุมเงื่อนไขและการวนซ้ำ**](03_PHP_Control_Structures_And_Loops.md) | `if`, `else`, `elseif`, `switch...case` (break, default, fall-through), ลูป `while`, `do...while`, `for`, คำสั่ง `break`/`continue`, Workshop สร้างตารางแม่สูตรคูณ |
 | 📙 | [**04. การจัดการตัวแปรชุด (Arrays) และ foreach**](04_PHP_Arrays_And_Foreach.md) | Indexed, Associative, Multidimensional Array, ฟังก์ชันจัดการ Array (`count`, `in_array`, `array_sum`, `array_column`), การวนลูปแสดงผลบน HTML Table |

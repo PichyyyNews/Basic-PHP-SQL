@@ -46,31 +46,51 @@ Table: products (ตารางสินค้า)
 
 ---
 
-## 3. การสร้างฐานข้อมูลและตารางด้วยคำสั่ง SQL (DDL)
+## 3. ขั้นตอนการใช้งาน XAMPP และ phpMyAdmin จัดการฐานข้อมูล
 
-เปิดโปรแกรม **phpMyAdmin** (ผ่าน XAMPP ที่ URL: `http://localhost/phpmyadmin`) หรือ Command Line แล้วรันคำสั่ง SQL ด้านล่าง:
+### 3.1 การเปิดใช้งาน MySQL ใน XAMPP
+1. เปิดโปรแกรม **XAMPP Control Panel**
+2. มองหาแถว **MySQL** แล้วกดปุ่ม **`Start`** (แถบจะเปลี่ยนเป็น **สีเขียว** พร้อมแสดง Port `3306`)
+3. เข้าสู่ **phpMyAdmin** ได้ 2 วิธี:
+   - กดปุ่ม **`Admin`** ที่อยู่หลังปุ่ม Start ในแถว MySQL
+   - หรือเปิดเบราว์เซอร์แล้วพิมพ์ URL: `http://localhost/phpmyadmin`
 
-```sql
--- 1. สร้างฐานข้อมูลใหม่ (กำหนด charset เป็น utf8mb4 รองรับภาษาไทยและ Emoji)
-CREATE DATABASE IF NOT EXISTS `shop_db`
-CHARACTER SET utf8mb4 
-COLLATE utf8mb4_unicode_ci;
+---
 
--- 2. เลือกใช้งานฐานข้อมูล
-USE `shop_db`;
+### 3.2 การสร้างฐานข้อมูล (Database) ผ่าน phpMyAdmin
 
--- 3. สร้างตารางสินค้า (products)
-CREATE TABLE IF NOT EXISTS `products` (
-    `id` INT AUTO_INCREMENT PRIMARY KEY,
-    `name` VARCHAR(200) NOT NULL,
-    `description` TEXT NULL,
-    `price` DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
-    `stock` INT NOT NULL DEFAULT 0,
-    `image` VARCHAR(255) NULL,
-    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
-    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-```
+#### วิธีที่ 1: สร้างผ่านหน้าจอ GUI
+1. คลิกเมนู **`Databases`** (หรือคลิก **`New`** ที่แถบเมนูซ้ายมือ)
+2. ในช่อง **Database name:** พิมพ์ชื่อ `shop_db`
+3. ในช่อง **Collation:** เลือกเป็น `utf8mb4_unicode_ci` (รองรับภาษาไทย 100%)
+4. กดปุ่ม **`Create`** (สร้าง)
+
+#### วิธีที่ 2: รันคำสั่ง SQL ผ่านแท็บ SQL (แนะนำ)
+1. คลิกที่แท็บ **`SQL`** ด้านบนสุด
+2. นำโค้ดด้านล่างไปวางในกล่องข้อความ:
+   ```sql
+   -- 1. สร้างฐานข้อมูลใหม่
+   CREATE DATABASE IF NOT EXISTS `shop_db`
+   CHARACTER SET utf8mb4 
+   COLLATE utf8mb4_unicode_ci;
+
+   -- 2. เลือกใช้งานฐานข้อมูล
+   USE `shop_db`;
+
+   -- 3. สร้างตารางสินค้า (products)
+   CREATE TABLE IF NOT EXISTS `products` (
+       `id` INT AUTO_INCREMENT PRIMARY KEY,
+       `name` VARCHAR(200) NOT NULL,
+       `description` TEXT NULL,
+       `price` DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+       `stock` INT NOT NULL DEFAULT 0,
+       `image` VARCHAR(255) NULL,
+       `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+       `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+   ```
+3. กดปุ่ม **`Go`** (หรือ **ดำเนินการ**) ที่มุมขวาล่างเพื่อประมวลผลคำสั่ง
+4. เมื่อสำเร็จจะขึ้นข้อความสีเขียวแจ้งผล และตาราง `products` จะปรากฏที่แถบซ้ายมือ
 
 ---
 
